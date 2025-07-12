@@ -44,7 +44,7 @@ type AdminLoginValues = z.infer<typeof adminLoginSchema>;
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const { setAdminMode } = useAuth();
+  const { setAdminMode, signInAdmin } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
 
   const facultyForm = useForm<FacultyLoginValues>({
@@ -89,45 +89,33 @@ export default function LoginPage() {
       return;
     }
 
-    try {
-      if (auth.currentUser) await auth.signOut();
-      
-      // Attempt to sign in the mock admin user
-      await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-    } catch (error: any) {
-      // If the mock admin user doesn't exist, create it
-      if (error.code === 'auth/user-not-found') {
-        try {
-            await createUserWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-        } catch (creationError: any) {
-             toast({
-                variant: 'destructive',
-                title: 'Admin Setup Error',
-                description: 'Could not create the admin user session.',
-            });
-            setIsLoading(false);
-            return;
-        }
-      } else {
-        // Handle other sign-in errors
+    if (!signInAdmin) {
         toast({
-          variant: 'destructive',
-          title: 'Admin Login Error',
-          description: 'Could not sign in admin user.',
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Admin sign-in function not available.',
         });
         setIsLoading(false);
         return;
-      }
     }
 
-    // If sign-in or creation was successful
-    if (setAdminMode) setAdminMode(true);
-    toast({
-      title: 'Admin Login Successful',
-      description: 'Redirecting to Admin Dashboard.',
-    });
-    router.push('/admin');
-    setIsLoading(false);
+    try {
+        await signInAdmin();
+        if (setAdminMode) setAdminMode(true);
+        toast({
+            title: 'Admin Login Successful',
+            description: 'Redirecting to Admin Dashboard.',
+        });
+        router.push('/admin');
+    } catch (error) {
+         toast({
+            variant: 'destructive',
+            title: 'Admin Login Error',
+            description: 'Could not sign in admin user.',
+        });
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   return (

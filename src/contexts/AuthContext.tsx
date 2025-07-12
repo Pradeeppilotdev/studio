@@ -13,6 +13,7 @@ interface AuthContextType {
   currentUser: User | null;
   isAdmin: boolean;
   setAdminMode?: (isAdmin: boolean) => void;
+  signInAdmin?: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({ currentUser: null, isAdmin: false });
@@ -34,21 +35,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       window.sessionStorage.setItem('isAdmin', String(isAdmin));
     }
   }, []);
-  
-  // Create a mock admin user if it doesn't exist.
-  useEffect(() => {
-    const setupAdmin = async () => {
+
+  const signInAdmin = useCallback(async () => {
+    try {
+      if (auth.currentUser) await auth.signOut();
+      await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
+    } catch (error: any) {
+      if (error.code === 'auth/user-not-found') {
         try {
-            await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-            await auth.signOut();
-        } catch (error: any) {
-            if (error.code === 'auth/user-not-found') {
-                await createUserWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-                await auth.signOut();
-            }
+          await createUserWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
+        } catch (creationError) {
+          console.error("Failed to create admin user:", creationError);
+          throw new Error("Could not create admin user.");
         }
-    };
-    setupAdmin();
+      } else {
+        console.error("Admin sign in error:", error);
+        throw new Error("Could not sign in admin user.");
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -93,7 +97,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }
 
   return (
-    <AuthContext.Provider value={{ currentUser, isAdmin, setAdminMode }}>
+    <AuthContext.Provider value={{ currentUser, isAdmin, setAdminMode, signInAdmin }}>
       {children}
     </AuthContext.Provider>
   );
