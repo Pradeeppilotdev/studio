@@ -23,15 +23,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Users, MapPin, UserCircle, Calendar } from "lucide-react";
+import { Users, MapPin, UserCircle, Calendar, Ban } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Link from 'next/link';
 
 type HallCardProps = {
   hall: Hall;
+  isBookedToday: boolean;
 };
 
-export function HallCard({ hall }: HallCardProps) {
+export function HallCard({ hall, isBookedToday }: HallCardProps) {
   return (
     <Card className="overflow-hidden flex flex-col group hover:shadow-xl transition-all duration-300">
       <CardHeader className="p-0 relative">
@@ -73,11 +74,17 @@ export function HallCard({ hall }: HallCardProps) {
         </div>
       </CardContent>
        <CardFooter className="bg-muted/50 p-6">
-        <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
-          <Link href="/book">
-            <Calendar className="mr-2 h-4 w-4" /> Book Now
-          </Link>
-        </Button>
+        {isBookedToday ? (
+           <Button disabled className="w-full bg-gray-500 text-white font-bold cursor-not-allowed">
+            <Ban className="mr-2 h-4 w-4" /> Hall Booked Today
+          </Button>
+        ) : (
+          <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
+            <Link href="/book">
+              <Calendar className="mr-2 h-4 w-4" /> Book Now
+            </Link>
+          </Button>
+        )}
       </CardFooter>
     </Card>
   );
