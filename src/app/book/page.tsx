@@ -1,15 +1,55 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Header } from "@/components/Header";
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { halls, Hall } from '@/lib/data';
 import { HallBookingCard } from '@/components/HallBookingCard';
+import { db } from '@/lib/firebase';
+import { collection, query, where, getDocs, onSnapshot } from 'firebase/firestore';
+import { Loader2 } from 'lucide-react';
+
+export interface Booking {
+  id: string;
+  hallId: string;
+  date: string;
+  timeSlot: string;
+  status: "Pending" | "Approved" | "Rejected";
+}
 
 export default function BookPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
-  const [selectedHall, setSelectedHall] = useState<Hall | null>(null);
+  const [bookingsForDate, setBookingsForDate] = useState<Booking[]>([]);
+  const [loadingBookings, setLoadingBookings] = useState(true);
+
+  useEffect(() => {
+    if (!date) return;
+
+    setLoadingBookings(true);
+    const selectedDateString = date.toISOString().split('T')[0];
+
+    const q = query(
+      collection(db, "bookings"),
+      where("date", "==", selectedDateString),
+      where("status", "==", "Approved")
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const bookings: Booking[] = [];
+      snapshot.forEach(doc => {
+        bookings.push({ id: doc.id, ...doc.data() } as Booking);
+      });
+      setBookingsForDate(bookings);
+      setLoadingBookings(false);
+    }, (error) => {
+      console.error("Error fetching bookings: ", error);
+      setLoadingBookings(false);
+    });
+
+    return () => unsubscribe();
+  }, [date]);
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
@@ -40,10 +80,19 @@ export default function BookPage() {
               <h2 className="text-2xl font-semibold">
                 Available Halls for {date ? date.toLocaleDateString() : '...'}
               </h2>
-              {date ? (
+              {loadingBookings ? (
+                <div className="flex justify-center items-center py-20">
+                  <Loader2 className="h-12 w-12 animate-spin text-primary" />
+                </div>
+              ) : date ? (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                   {halls.map(hall => (
-                    <HallBookingCard key={hall.id} hall={hall} selectedDate={date} />
+                    <HallBookingCard 
+                      key={hall.id} 
+                      hall={hall} 
+                      selectedDate={date} 
+                      bookingsForDate={bookingsForDate.filter(b => b.hallId === String(hall.id))}
+                    />
                   ))}
                 </div>
               ) : (

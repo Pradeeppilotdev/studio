@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -17,23 +18,40 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Users, MapPin, Calendar, Clock, Loader2 } from "lucide-react";
+import { Users, MapPin, Calendar, Clock, Loader2, Ban } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { db } from "@/lib/firebase";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import type { Booking } from "@/app/book/page";
 
 type HallBookingCardProps = {
   hall: Hall;
   selectedDate: Date;
+  bookingsForDate: Booking[];
 };
 
-export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
+export function HallBookingCard({ hall, selectedDate, bookingsForDate }: HallBookingCardProps) {
   const { toast } = useToast();
   const { currentUser } = useAuth();
-  const [timeSlot, setTimeSlot] = useState<string | null>(null);
+  const [timeSlot, setTimeSlot] = useState<string | undefined>();
   const [isLoading, setIsLoading] = useState(false);
+
+  const bookedSlots = useMemo(() => {
+    const slots = new Set<string>();
+    bookingsForDate.forEach(booking => {
+      if (booking.timeSlot === "Full Day") {
+        slots.add("Full Day");
+        slots.add("Forenoon");
+        slots.add("Afternoon");
+      } else {
+        slots.add(booking.timeSlot);
+      }
+    });
+    return slots;
+  }, [bookingsForDate]);
+
 
   const handleBookNow = async () => {
     if (!currentUser) {
@@ -60,7 +78,7 @@ export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
       await addDoc(collection(db, "bookings"), {
         userId: currentUser.uid,
         userName: currentUser.displayName,
-        hallId: hall.id,
+        hallId: String(hall.id),
         hallName: hall.name,
         hallImage: hall.images[0],
         date: selectedDate.toISOString().split('T')[0], // Store date as YYYY-MM-DD
@@ -73,7 +91,7 @@ export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
         title: "Booking Submitted!",
         description: `Your request for ${hall.name} on ${selectedDate.toLocaleDateString()} (${timeSlot}) has been submitted for approval.`,
       });
-      setTimeSlot(null); // Reset selection
+      setTimeSlot(undefined); // Reset selection
     } catch (error) {
        toast({
         variant: "destructive",
@@ -85,6 +103,11 @@ export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
         setIsLoading(false);
     }
   };
+
+  const isFullDayBooked = bookedSlots.has("Full Day");
+  const isForenoonBooked = isFullDayBooked || bookedSlots.has("Forenoon");
+  const isAfternoonBooked = isFullDayBooked || bookedSlots.has("Afternoon");
+
 
   return (
     <Card className="overflow-hidden flex flex-col group hover:shadow-xl transition-all duration-300">
@@ -113,22 +136,29 @@ export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
         </div>
       </CardContent>
       <CardFooter className="bg-muted/50 p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-        <div className="flex-1">
-           <Select onValueChange={setTimeSlot} disabled={isLoading}>
-            <SelectTrigger aria-label="Select time slot">
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-muted-foreground" />
-                <SelectValue placeholder="Select Time Slot" />
-              </div>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="Full Day">Full Day (FD)</SelectItem>
-              <SelectItem value="Forenoon">Forenoon (FN)</SelectItem>
-              <SelectItem value="Afternoon">Afternoon (AN)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <Button onClick={handleBookNow} className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold" disabled={isLoading}>
+        {isFullDayBooked ? (
+           <div className="flex-1 flex items-center justify-center text-destructive font-semibold">
+              <Ban className="mr-2 h-4 w-4" />
+              Not Available
+           </div>
+        ) : (
+          <div className="flex-1">
+            <Select onValueChange={setTimeSlot} value={timeSlot} disabled={isLoading}>
+              <SelectTrigger aria-label="Select time slot">
+                <div className="flex items-center gap-2">
+                  <Clock className="h-4 w-4 text-muted-foreground" />
+                  <SelectValue placeholder="Select Time Slot" />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Full Day" disabled={isForenoonBooked || isAfternoonBooked}>Full Day (FD)</SelectItem>
+                <SelectItem value="Forenoon" disabled={isForenoonBooked}>Forenoon (FN)</SelectItem>
+                <SelectItem value="Afternoon" disabled={isAfternoonBooked}>Afternoon (AN)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        )}
+        <Button onClick={handleBookNow} className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold" disabled={isLoading || !timeSlot || isFullDayBooked}>
           {isLoading ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (

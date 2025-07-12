@@ -20,6 +20,7 @@ interface Booking {
   timeSlot: string;
   status: "Pending" | "Approved" | "Rejected";
   userName: string;
+  requestedAt: any;
 }
 
 export function AdminBookingManager() {
