@@ -24,8 +24,7 @@ export default function ProfilePage() {
           <Card>
             <CardHeader className="flex flex-col items-center text-center space-y-4">
                <Avatar className="h-24 w-24">
-                  <AvatarImage src={currentUser.photoURL || `https://placehold.co/150x150.png`} alt="User avatar" data-ai-hint="3d avatar" />
-                  <AvatarFallback className="text-4xl">{currentUser.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                  <AvatarFallback className="text-5xl">🧑</AvatarFallback>
                 </Avatar>
               <div className="space-y-1">
                 <CardTitle className="text-2xl">{currentUser.displayName}</CardTitle>

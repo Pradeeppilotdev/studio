@@ -14,7 +14,7 @@ export const halls: Hall[] = [
     capacity: 1500,
     location: "Main Block",
     incharge: "Dr. R. Senthil",
-    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://cdn.pixabay.com/photo/2017/09/22/12/41/room-2775442_1280.jpg"],
+    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://i.pinimg.com/originals/ea/d6/da/ead6dafd5bfd3f07404c47c2ec08339a.jpg"],
   },
   {
     id: 2,

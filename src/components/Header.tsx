@@ -74,8 +74,7 @@ export function Header() {
                 <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-10 w-10 rounded-full">
                     <Avatar className="h-10 w-10">
-                    <AvatarImage src={currentUser.photoURL || `https://placehold.co/100x100.png`} alt="User avatar" data-ai-hint="3d avatar" />
-                    <AvatarFallback>{currentUser.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                      <AvatarFallback className="text-xl">🧑</AvatarFallback>
                     </Avatar>
                 </Button>
                 </DropdownMenuTrigger>
