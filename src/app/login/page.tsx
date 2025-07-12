@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 
@@ -58,6 +58,7 @@ export default function LoginPage() {
   const onFacultySubmit = async (data: FacultyLoginValues) => {
     setIsLoading(true);
     try {
+      if (auth.currentUser) await auth.signOut();
       await signInWithEmailAndPassword(auth, data.email, data.password);
       if (setAdminMode) setAdminMode(false);
       toast({
@@ -78,46 +79,54 @@ export default function LoginPage() {
 
   const onAdminSubmit = async (data: AdminLoginValues) => {
     setIsLoading(true);
-    if (data.email === 'adminhall@ksrce.ac.in' && data.password === 'Admin@123') {
-      try {
-        // Sign in anonymously for session management or use a dedicated admin user
-        // For this mock, we'll just set admin mode and redirect
-        if (auth.currentUser) {
-            await auth.signOut();
-        }
-        await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-        if (setAdminMode) setAdminMode(true);
-        toast({
-          title: 'Admin Login Successful',
-          description: 'Redirecting to Admin Dashboard.',
-        });
-        router.push('/admin');
-      } catch (error: any) {
-         // Fallback for first-time mock user creation
-         if (error.code === 'auth/user-not-found') {
-             await auth.createUserWithEmailAndPassword("ksrce-admin-mock@ksrce.ac.in", "password123");
-             if (setAdminMode) setAdminMode(true);
-             toast({
-                title: 'Admin Login Successful',
-                description: 'Redirecting to Admin Dashboard.',
-             });
-             router.push('/admin');
-         } else {
-            toast({
-                variant: 'destructive',
-                title: 'Admin Login Error',
-                description: 'Could not sign in admin user.',
-            });
-         }
-      }
-
-    } else {
+    if (data.email !== 'adminhall@ksrce.ac.in' || data.password !== 'Admin@123') {
       toast({
         variant: 'destructive',
         title: 'Admin Login Failed',
         description: 'Invalid admin credentials.',
       });
+      setIsLoading(false);
+      return;
     }
+
+    try {
+      if (auth.currentUser) await auth.signOut();
+      
+      // Attempt to sign in the mock admin user
+      await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
+    } catch (error: any) {
+      // If the mock admin user doesn't exist, create it
+      if (error.code === 'auth/user-not-found') {
+        try {
+            await createUserWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
+        } catch (creationError: any) {
+             toast({
+                variant: 'destructive',
+                title: 'Admin Setup Error',
+                description: 'Could not create the admin user session.',
+            });
+            setIsLoading(false);
+            return;
+        }
+      } else {
+        // Handle other sign-in errors
+        toast({
+          variant: 'destructive',
+          title: 'Admin Login Error',
+          description: 'Could not sign in admin user.',
+        });
+        setIsLoading(false);
+        return;
+      }
+    }
+
+    // If sign-in or creation was successful
+    if (setAdminMode) setAdminMode(true);
+    toast({
+      title: 'Admin Login Successful',
+      description: 'Redirecting to Admin Dashboard.',
+    });
+    router.push('/admin');
     setIsLoading(false);
   };
 
