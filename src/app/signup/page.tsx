@@ -7,7 +7,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { doc, setDoc } from 'firebase/firestore';
+
 
 import { Button } from '@/components/ui/button';
 import {
@@ -34,7 +36,7 @@ import { Loader2 } from 'lucide-react';
 
 const signupSchema = z.object({
   name: z.string().min(3, 'Name must be at least 3 characters'),
-  role: z.enum(['faculty', 'hod', 'principal', 'staff']),
+  role: z.enum(['faculty', 'hod', 'principal', 'staff'], { required_error: 'Please select a role.' }),
   facultyCode: z.string().min(1, 'Faculty code is required'),
   department: z.string().min(2, 'Department is required'),
   email: z.string().email('Invalid email address'),
@@ -61,10 +63,22 @@ export default function SignupPage() {
     setIsLoading(true);
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
-      await updateProfile(userCredential.user, {
+      const user = userCredential.user;
+      
+      await updateProfile(user, {
         displayName: data.name
       });
-      // Here you would typically also save the extra user data (role, facultyCode, department) to Firestore
+
+      // Save extra user data to Firestore
+      await setDoc(doc(db, "users", user.uid), {
+        uid: user.uid,
+        name: data.name,
+        email: data.email,
+        role: data.role,
+        facultyCode: data.facultyCode,
+        department: data.department,
+      });
+
       toast({
         title: 'Signup Successful',
         description: "You've created an account.",

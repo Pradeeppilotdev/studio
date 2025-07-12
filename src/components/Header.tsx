@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Building, LogOut, Settings, User, Calendar, LayoutDashboard } from "lucide-react";
+import { Building, LogOut, Settings, User, Calendar, LayoutDashboard, GanttChartSquare } from "lucide-react";
 import { AppLogo } from "./icons";
 import { useAuth } from "@/contexts/AuthContext";
 import { auth } from "@/lib/firebase";
@@ -65,6 +65,12 @@ export function Header() {
                         <Link href="/book">
                             <Calendar className="mr-2 h-4 w-4" />
                             Book a Hall
+                        </Link>
+                    </Button>
+                    <Button variant="ghost" asChild>
+                        <Link href="/bookings">
+                           <GanttChartSquare className="mr-2 h-4 w-4" />
+                            Booking Status
                         </Link>
                     </Button>
             </nav>
