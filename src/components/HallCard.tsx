@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/select";
 import { Users, MapPin, UserCircle, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import Link from 'next/link';
 
 type HallCardProps = {
   hall: Hall;
@@ -71,21 +72,11 @@ export function HallCard({ hall }: HallCardProps) {
           </div>
         </div>
       </CardContent>
-      <CardFooter className="bg-muted/50 p-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-        <div className="flex-1">
-           <Select>
-            <SelectTrigger id={`timeslot-${hall.id}`} aria-label="Select time slot">
-              <SelectValue placeholder="Select Time Slot" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="fd">Full Day (FD)</SelectItem>
-              <SelectItem value="fn">Forenoon (FN)</SelectItem>
-              <SelectItem value="an">Afternoon (AN)</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <Button className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
-          <Calendar className="mr-2 h-4 w-4" /> Book Now
+       <CardFooter className="bg-muted/50 p-6">
+        <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-bold">
+          <Link href="/book">
+            <Calendar className="mr-2 h-4 w-4" /> Book Now
+          </Link>
         </Button>
       </CardFooter>
     </Card>
