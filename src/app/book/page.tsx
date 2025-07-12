@@ -59,13 +59,13 @@ export default function BookPage() {
           <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
             Book a Hall
           </h1>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-1">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-1">
               <Card>
                 <CardHeader>
                   <CardTitle>Select a Date</CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="flex justify-center">
                   <Calendar
                     mode="single"
                     selected={date}
@@ -76,7 +76,7 @@ export default function BookPage() {
                 </CardContent>
               </Card>
             </div>
-            <div className="md:col-span-2 space-y-6">
+            <div className="lg:col-span-2 space-y-6">
               <h2 className="text-2xl font-semibold">
                 Available Halls for {date ? date.toLocaleDateString() : '...'}
               </h2>
@@ -85,7 +85,7 @@ export default function BookPage() {
                   <Loader2 className="h-12 w-12 animate-spin text-primary" />
                 </div>
               ) : date ? (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
                   {halls.map(hall => (
                     <HallBookingCard 
                       key={hall.id} 
