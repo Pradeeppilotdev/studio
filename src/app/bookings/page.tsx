@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { db } from "@/lib/firebase";
-import { collection, query, where, onSnapshot, orderBy } from "firebase/firestore";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 import Image from "next/image";
 
 import { Header } from "@/components/Header";
@@ -32,8 +32,10 @@ export default function BookingsPage() {
     if (currentUser) {
       const q = query(
         collection(db, "bookings"),
-        where("userId", "==", currentUser.uid),
-        orderBy("requestedAt", "desc")
+        where("userId", "==", currentUser.uid)
+        // Note: Ordering by 'requestedAt' was removed to prevent a crash.
+        // To re-enable sorting, a composite index must be created in Firestore.
+        // The original line was: orderBy("requestedAt", "desc")
       );
 
       const unsubscribe = onSnapshot(q, (querySnapshot) => {
@@ -42,6 +44,9 @@ export default function BookingsPage() {
           userBookings.push({ id: doc.id, ...doc.data() } as Booking);
         });
         setBookings(userBookings);
+        setLoading(false);
+      }, (error) => {
+        console.error("Error fetching bookings:", error);
         setLoading(false);
       });
 
