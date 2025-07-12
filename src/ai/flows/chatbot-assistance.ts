@@ -3,6 +3,7 @@
 'use server';
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const ChatbotAssistanceInputSchema = z.object({
@@ -23,6 +24,7 @@ const prompt = ai.definePrompt({
   name: 'chatbotAssistancePrompt',
   input: {schema: ChatbotAssistanceInputSchema},
   output: {schema: ChatbotAssistanceOutputSchema},
+  model: googleAI('gemini-1.5-flash-latest'),
   prompt: `You are a helpful AI chatbot designed to assist faculty members at KSRCE (KSR College of Engineering) with questions about the hall booking process and KSRCE-specific information.
 
   Use the following information to answer the user's query:
