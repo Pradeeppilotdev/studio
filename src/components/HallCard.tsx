@@ -34,7 +34,7 @@ type HallCardProps = {
 export function HallCard({ hall }: HallCardProps) {
   return (
     <Card className="overflow-hidden flex flex-col group hover:shadow-xl transition-all duration-300">
-      <CardHeader className="p-0">
+      <CardHeader className="p-0 relative">
         <Carousel className="w-full">
           <CarouselContent>
             {hall.images.map((image, index) => (

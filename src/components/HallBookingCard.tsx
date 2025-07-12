@@ -48,7 +48,7 @@ export function HallBookingCard({ hall, selectedDate }: HallBookingCardProps) {
 
   return (
     <Card className="overflow-hidden flex flex-col group hover:shadow-xl transition-all duration-300">
-      <CardHeader className="p-0">
+      <CardHeader className="p-0 relative">
          <div className="aspect-video relative">
             <Image
                 src={hall.images[0]}
