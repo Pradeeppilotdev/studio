@@ -37,23 +37,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const signInAdmin = useCallback(async () => {
+    const adminEmail = "ksrce-admin-mock@ksrce.ac.in";
+    const adminPassword = "password123";
+
     try {
       if (auth.currentUser) await auth.signOut();
-      await signInWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
+      
+      // Try to create the user first.
+      await createUserWithEmailAndPassword(auth, adminEmail, adminPassword);
     } catch (error: any) {
-      if (error.code === 'auth/user-not-found') {
+      // If the user already exists, that's fine. We can proceed to sign in.
+      if (error.code === 'auth/email-already-in-use') {
+        // User exists, so sign in instead.
         try {
-          await createUserWithEmailAndPassword(auth, "ksrce-admin-mock@ksrce.ac.in", "password123");
-        } catch (creationError) {
-          console.error("Failed to create admin user:", creationError);
-          throw new Error("Could not create admin user.");
+          await signInWithEmailAndPassword(auth, adminEmail, adminPassword);
+        } catch (signInError) {
+          console.error("Admin sign-in failed after creation check:", signInError);
+          throw new Error("Could not sign in admin user.");
         }
       } else {
-        console.error("Admin sign in error:", error);
-        throw new Error("Could not sign in admin user.");
+        // For any other creation error, fail the process.
+        console.error("Failed to create admin user:", error);
+        throw new Error("Could not create or sign in admin user.");
       }
     }
   }, []);
+
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
