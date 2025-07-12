@@ -14,7 +14,7 @@ export const halls: Hall[] = [
     capacity: 1500,
     location: "Main Block",
     incharge: "Dr. R. Senthil",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://cdn.pixabay.com/photo/2017/09/22/12/41/room-2775442_1280.jpg"],
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ export const halls: Hall[] = [
     capacity: 300,
     location: "Convention Center",
     incharge: "Mr. K. Kumar",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://wallpapers.com/images/hd/college-lecture-hall-png-05242024-pbnubcnk0vruwoor.png", "https://www.tun.com/blog/wp-content/uploads/2019/02/12-Jobs-for-a-History-Degree-5-1024x538.jpg"],
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ export const halls: Hall[] = [
     capacity: 200,
     location: "MBA Block",
     incharge: "Dr. P. Vimala",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://www.dsc.du.ac.in/wp-content/uploads/2022/03/seminar-hall-878-scaled.jpg", "https://ctl.wustl.edu/wp-content/uploads/2022/04/DSCF7388-1200x800.jpg"],
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ export const halls: Hall[] = [
     capacity: 250,
     location: "IT Park",
     incharge: "Ms. S. Geetha",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://i.pinimg.com/originals/ea/d6/da/ead6dafd5bfd3f07404c47c2ec08339a.jpg", "https://www.wgtn.ac.nz/__data/assets/image/0003/2035056/large-theatre-RH-LT1-2.jpg"],
   },
   {
     id: 5,
@@ -46,7 +46,7 @@ export const halls: Hall[] = [
     capacity: 150,
     location: "EEE Block",
     incharge: "Mr. T. Anand",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://cdn.pixabay.com/photo/2017/09/22/12/41/room-2775442_1280.jpg"],
   },
   {
     id: 6,
@@ -54,7 +54,7 @@ export const halls: Hall[] = [
     capacity: 180,
     location: "Civil Block",
     incharge: "Dr. N. Murali",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://wallpapers.com/images/hd/college-lecture-hall-png-05242024-pbnubcnk0vruwoor.png", "https://www.tun.com/blog/wp-content/uploads/2019/02/12-Jobs-for-a-History-Degree-5-1024x538.jpg"],
   },
   {
     id: 7,
@@ -62,7 +62,7 @@ export const halls: Hall[] = [
     capacity: 400,
     location: "Convention Center",
     incharge: "Mr. K. Kumar",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://www.dsc.du.ac.in/wp-content/uploads/2022/03/seminar-hall-878-scaled.jpg", "https://ctl.wustl.edu/wp-content/uploads/2022/04/DSCF7388-1200x800.jpg"],
   },
   {
     id: 8,
@@ -70,7 +70,7 @@ export const halls: Hall[] = [
     capacity: 220,
     location: "Admin Block",
     incharge: "Mrs. L. Priya",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://i.pinimg.com/originals/ea/d6/da/ead6dafd5bfd3f07404c47c2ec08339a.jpg", "https://www.wgtn.ac.nz/__data/assets/image/0003/2035056/large-theatre-RH-LT1-2.jpg"],
   },
   {
     id: 9,
@@ -78,7 +78,7 @@ export const halls: Hall[] = [
     capacity: 120,
     location: "ECE Block",
     incharge: "Dr. G. Suresh",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://cdn.pixabay.com/photo/2017/09/22/12/41/room-2775442_1280.jpg"],
   },
   {
     id: 10,
@@ -86,7 +86,7 @@ export const halls: Hall[] = [
     capacity: 100,
     location: "Mechanical Block",
     incharge: "Mr. V. Raja",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://wallpapers.com/images/hd/college-lecture-hall-png-05242024-pbnubcnk0vruwoor.png", "https://www.tun.com/blog/wp-content/uploads/2019/02/12-Jobs-for-a-History-Degree-5-1024x538.jpg"],
   },
   {
     id: 11,
@@ -94,7 +94,7 @@ export const halls: Hall[] = [
     capacity: 90,
     location: "Science Block",
     incharge: "Dr. A. Meena",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://www.dsc.du.ac.in/wp-content/uploads/2022/03/seminar-hall-878-scaled.jpg", "https://ctl.wustl.edu/wp-content/uploads/2022/04/DSCF7388-1200x800.jpg"],
   },
   {
     id: 12,
@@ -102,7 +102,7 @@ export const halls: Hall[] = [
     capacity: 500,
     location: "Main Block",
     incharge: "Dr. R. Senthil",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://i.pinimg.com/originals/ea/d6/da/ead6dafd5bfd3f07404c47c2ec08339a.jpg", "https://www.wgtn.ac.nz/__data/assets/image/0003/2035056/large-theatre-RH-LT1-2.jpg"],
   },
   {
     id: 13,
@@ -110,7 +110,7 @@ export const halls: Hall[] = [
     capacity: 150,
     location: "IT Park",
     incharge: "Ms. S. Geetha",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://ccrtindia.gov.in/wp-content/uploads/2020/11/IMG_1573-scaled.jpg", "https://cdn.pixabay.com/photo/2017/09/22/12/41/room-2775442_1280.jpg"],
   },
   {
     id: 14,
@@ -118,7 +118,7 @@ export const halls: Hall[] = [
     capacity: 180,
     location: "Convention Center",
     incharge: "Mr. K. Kumar",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://wallpapers.com/images/hd/college-lecture-hall-png-05242024-pbnubcnk0vruwoor.png", "https://www.tun.com/blog/wp-content/uploads/2019/02/12-Jobs-for-a-History-Degree-5-1024x538.jpg"],
   },
   {
     id: 15,
@@ -126,7 +126,7 @@ export const halls: Hall[] = [
     capacity: 300,
     location: "Library Block",
     incharge: "Mr. J. David",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://www.dsc.du.ac.in/wp-content/uploads/2022/03/seminar-hall-878-scaled.jpg", "https://ctl.wustl.edu/wp-content/uploads/2022/04/DSCF7388-1200x800.jpg"],
   },
   {
     id: 16,
@@ -134,6 +134,6 @@ export const halls: Hall[] = [
     capacity: 250,
     location: "MBA Block",
     incharge: "Dr. P. Vimala",
-    images: ["https://placehold.co/600x400.png", "https://placehold.co/600x400.png"],
+    images: ["https://i.pinimg.com/originals/ea/d6/da/ead6dafd5bfd3f07404c47c2ec08339a.jpg", "https://www.wgtn.ac.nz/__data/assets/image/0003/2035056/large-theatre-RH-LT1-2.jpg"],
   },
 ];
