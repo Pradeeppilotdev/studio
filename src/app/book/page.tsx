@@ -65,12 +65,12 @@ export default function BookPage() {
                 <CardHeader>
                   <CardTitle>Select a Date</CardTitle>
                 </CardHeader>
-                <CardContent className="flex justify-center">
+                <CardContent>
                   <Calendar
                     mode="single"
                     selected={date}
                     onSelect={setDate}
-                    className="rounded-md border"
+                    className="rounded-md border w-full"
                     disabled={(date) => date < new Date(new Date().setDate(new Date().getDate() - 1))}
                   />
                 </CardContent>
