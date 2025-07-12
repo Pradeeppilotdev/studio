@@ -44,72 +44,76 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/dashboard" className="flex items-center gap-2">
-          <AppLogo className="h-8 w-8 text-primary" />
-          <span className="font-headline text-xl font-bold tracking-tight">
-            KSRCE Hall Booker
-          </span>
-        </Link>
+        <div className="flex items-center gap-2">
+           <Link href="/dashboard" className="flex items-center gap-2">
+            <AppLogo className="h-8 w-8 text-primary" />
+            <span className="font-headline text-xl font-bold tracking-tight">
+                KSRCE Hall Booker
+            </span>
+            </Link>
+        </div>
         
-        <nav className="hidden md:flex items-center gap-2">
-           <Button variant="ghost" asChild>
-                <Link href="/dashboard">
-                    <LayoutDashboard className="mr-2 h-4 w-4" />
-                    Dashboard
-                </Link>
-            </Button>
-            <Button variant="ghost" asChild>
-                <Link href="/book">
-                    <Calendar className="mr-2 h-4 w-4" />
-                    Book a Hall
-                </Link>
-            </Button>
-        </nav>
+        <div className="flex items-center gap-4">
+            <nav className="hidden md:flex items-center gap-2">
+                <Button variant="ghost" asChild>
+                        <Link href="/dashboard">
+                            <LayoutDashboard className="mr-2 h-4 w-4" />
+                            Dashboard
+                        </Link>
+                    </Button>
+                    <Button variant="ghost" asChild>
+                        <Link href="/book">
+                            <Calendar className="mr-2 h-4 w-4" />
+                            Book a Hall
+                        </Link>
+                    </Button>
+            </nav>
 
-        {currentUser ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                <Avatar className="h-10 w-10">
-                  <AvatarImage src={currentUser.photoURL || `https://placehold.co/100x100.png`} alt="User avatar" data-ai-hint="3d avatar" />
-                  <AvatarFallback>{currentUser.displayName?.charAt(0) || 'U'}</AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
-              <DropdownMenuLabel className="font-normal">
-                <div className="flex flex-col space-y-1">
-                  <p className="text-sm font-medium leading-none">{currentUser.displayName}</p>
-                  <p className="text-xs leading-none text-muted-foreground">
-                    {currentUser.email}
-                  </p>
-                </div>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/profile">
-                  <User className="mr-2 h-4 w-4" />
-                  <span>Profile</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/settings">
-                  <Settings className="mr-2 h-4 w-4" />
-                  <span>Settings</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Log out</span>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
-          <Button asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-        )}
+            {currentUser ? (
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                    <Avatar className="h-10 w-10">
+                    <AvatarImage src={currentUser.photoURL || `https://placehold.co/100x100.png`} alt="User avatar" data-ai-hint="3d avatar" />
+                    <AvatarFallback>{currentUser.displayName?.charAt(0) || 'U'}</AvatarFallback>
+                    </Avatar>
+                </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                    <p className="text-sm font-medium leading-none">{currentUser.displayName}</p>
+                    <p className="text-xs leading-none text-muted-foreground">
+                        {currentUser.email}
+                    </p>
+                    </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                    <Link href="/profile">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/settings">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Settings</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                </DropdownMenuItem>
+                </DropdownMenuContent>
+            </DropdownMenu>
+            ) : (
+            <Button asChild>
+                <Link href="/login">Login</Link>
+            </Button>
+            )}
+        </div>
       </div>
     </header>
   );
